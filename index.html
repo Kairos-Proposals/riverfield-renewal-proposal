@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コーポレートサイト リニューアル提案書 | Kairos × RIVERFIELD</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8FAFB;
+  --white: #FFFFFF;
+  --navy: #0A1628;
+  --navy-mid: #122040;
+  --navy-light: #1A3060;
+  --blue: #1A6CF0;
+  --blue-light: rgba(26,108,240,0.08);
+  --blue-border: rgba(26,108,240,0.2);
+  --cyan: #00C4CC;
+  --cyan-light: rgba(0,196,204,0.08);
+  --cyan-border: rgba(0,196,204,0.2);
+  --gray: #5A6878;
+  --gray-light: #E8EDF2;
+  --stone: #D0D8E4;
+  --text: #0A1628;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+/* HERO */
+.hero {
+  background:var(--navy); min-height:100vh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:80px 28px 64px; position:relative; overflow:hidden;
+}
+
+.hero-grid {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(26,108,240,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,108,240,0.05) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+
+.hero-glow {
+  position:absolute; width:600px; height:600px; border-radius:50%;
+  background:radial-gradient(circle, rgba(0,196,204,0.06) 0%, transparent 70%);
+  bottom:-200px; right:-200px; pointer-events:none;
+}
+
+.hero-glow2 {
+  position:absolute; width:400px; height:400px; border-radius:50%;
+  background:radial-gradient(circle, rgba(26,108,240,0.08) 0%, transparent 70%);
+  top:-100px; left:-100px; pointer-events:none;
+}
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06);
+  padding:5px 16px; font-family:'DM Mono',monospace;
+  font-size:10px; color:rgba(255,255,255,0.6); letter-spacing:0.14em;
+  text-transform:uppercase; margin-bottom:36px; width:fit-content;
+}
+
+.hero-client-tag {
+  font-family:'DM Mono',monospace; font-size:11px;
+  color:var(--cyan); letter-spacing:0.12em; margin-bottom:14px;
+}
+
+.hero h1 {
+  font-family:'Syne',sans-serif; font-size:clamp(28px,7vw,60px);
+  font-weight:800; color:#FFFFFF; line-height:1.15;
+  margin-bottom:12px; letter-spacing:-0.02em;
+}
+
+.hero h1 .accent { color:var(--cyan); }
+
+.hero-tagline {
+  font-family:'DM Mono',monospace; font-size:12px;
+  color:rgba(255,255,255,0.25); letter-spacing:0.18em;
+  text-transform:uppercase; margin-bottom:24px;
+}
+
+.hero-divider {
+  width:48px; height:1px;
+  background:linear-gradient(90deg, var(--blue), var(--cyan));
+  margin-bottom:24px;
+}
+
+.hero-sub {
+  font-size:13px; color:rgba(255,255,255,0.45); line-height:1.9;
+  max-width:500px; margin-bottom:44px; font-weight:300;
+}
+
+.hero-stats {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:rgba(255,255,255,0.08); max-width:420px;
+  border-radius:4px; overflow:hidden;
+}
+.stat { background:rgba(255,255,255,0.04); padding:16px 10px; text-align:center; }
+.stat-val {
+  display:block; font-family:'DM Mono',monospace;
+  font-size:18px; color:var(--cyan); line-height:1; margin-bottom:5px;
+}
+.stat-label { font-size:10px; color:rgba(255,255,255,0.3); line-height:1.4; }
+
+/* SECTION */
+.section { padding:72px 28px; }
+.sec-label {
+  font-family:'DM Mono',monospace; font-size:10px; color:var(--blue);
+  letter-spacing:0.18em; text-transform:uppercase; margin-bottom:10px;
+}
+.sec-title {
+  font-family:'Syne',sans-serif; font-size:clamp(22px,5vw,34px);
+  font-weight:800; line-height:1.25; margin-bottom:8px;
+  letter-spacing:-0.02em; color:var(--navy);
+}
+.sec-sub {
+  font-family:'DM Mono',monospace; font-size:11px;
+  color:var(--stone); letter-spacing:0.1em; margin-bottom:18px; display:block;
+}
+.sec-body { font-size:14px; line-height:1.9; color:var(--gray); font-weight:300; }
+
+/* INSIGHT */
+.insight { background:var(--white); }
+.insight-cards { display:flex; flex-direction:column; gap:14px; margin-top:28px; }
+.insight-card {
+  padding:20px 20px 20px 24px; background:var(--bg);
+  border:1px solid var(--gray-light); border-left:3px solid var(--blue);
+}
+.insight-card.cyan { border-left-color:var(--cyan); }
+.insight-card h3 { font-size:14px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+.insight-card p { font-size:13px; color:var(--gray); line-height:1.8; }
+
+/* RENEWAL VISION */
+.vision { background:var(--navy); padding:72px 28px; }
+.vision .sec-title { color:#FFFFFF; }
+.vision .sec-body { color:rgba(255,255,255,0.45); }
+
+.vision-pillars { display:flex; flex-direction:column; gap:12px; margin-top:28px; }
+.pillar {
+  display:grid; grid-template-columns:44px 1fr; gap:14px;
+  padding:20px; background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08); align-items:start;
+}
+.pillar-num {
+  font-family:'DM Mono',monospace; font-size:24px; font-weight:500;
+  color:rgba(255,255,255,0.1); line-height:1; text-align:center; margin-top:2px;
+}
+.pillar h3 { font-size:14px; font-weight:700; color:#FFFFFF; margin-bottom:5px; }
+.pillar p { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.7; }
+.pillar-tag {
+  display:inline-block; font-family:'DM Mono',monospace; font-size:10px;
+  color:var(--cyan); background:var(--cyan-light); border:1px solid var(--cyan-border);
+  padding:2px 8px; margin-top:6px; letter-spacing:0.08em;
+}
+
+/* PAGE STRUCTURE */
+.pages { background:var(--bg); }
+.pages-list { display:flex; flex-direction:column; gap:1px; margin-top:28px; background:var(--gray-light); }
+.page-item {
+  background:var(--white); padding:16px 20px;
+  display:grid; grid-template-columns:36px 1fr auto; gap:14px; align-items:start;
+}
+.page-num {
+  font-family:'DM Mono',monospace; font-size:12px;
+  color:var(--blue); opacity:0.6; margin-top:2px;
+}
+.page-item h4 { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:3px; }
+.page-item p { font-size:12px; color:var(--gray); line-height:1.5; }
+.page-tag {
+  font-family:'DM Mono',monospace; font-size:9px; padding:2px 7px;
+  white-space:nowrap; margin-top:2px;
+}
+.page-tag.ja { color:var(--blue); background:var(--blue-light); border:1px solid var(--blue-border); }
+.page-tag.en { color:var(--cyan); background:var(--cyan-light); border:1px solid var(--cyan-border); }
+.page-tag.both { color:#6040C0; background:rgba(96,64,192,0.08); border:1px solid rgba(96,64,192,0.2); }
+
+/* BILINGUAL */
+.bilingual { background:var(--white); }
+.bilingual-box {
+  margin-top:24px; border:1px solid var(--gray-light); background:var(--bg);
+  position:relative; overflow:hidden;
+}
+.bilingual-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--blue), var(--cyan));
+}
+.bilingual-cols { display:grid; grid-template-columns:1fr 1fr; }
+.bilingual-col { padding:20px 22px; }
+.bilingual-col:first-child { border-right:1px solid var(--gray-light); }
+.bilingual-lang {
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em;
+  margin-bottom:10px; display:block;
+}
+.bilingual-lang.ja { color:var(--blue); }
+.bilingual-lang.en { color:var(--cyan); }
+.bilingual-col h4 { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+.bilingual-col ul { list-style:none; display:flex; flex-direction:column; gap:5px; }
+.bilingual-col ul li {
+  font-size:12px; color:var(--gray); line-height:1.6;
+  display:flex; gap:6px;
+}
+.bilingual-col ul li::before { content:'—'; color:var(--blue); opacity:0.4; flex-shrink:0; }
+
+/* ESTIMATE */
+.estimate { background:var(--bg); }
+.estimate-box { margin-top:24px; border:1px solid var(--gray-light); background:var(--white); }
+.estimate-header {
+  padding:18px 22px; border-bottom:1px solid var(--gray-light);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:8px; background:var(--navy);
+}
+.estimate-header h3 { font-size:15px; font-weight:700; color:#FFFFFF; }
+.estimate-price {
+  font-family:'DM Mono',monospace; font-size:24px; color:var(--cyan); line-height:1;
+}
+.estimate-price small { font-size:11px; color:rgba(255,255,255,0.4); margin-left:4px; }
+.estimate-rows { padding:14px 22px; }
+.estimate-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:9px 0; border-bottom:1px solid var(--gray-light); font-size:13px;
+}
+.estimate-row:last-child { border-bottom:none; }
+.estimate-row-label { color:var(--gray); }
+.estimate-row-val { font-family:'DM Mono',monospace; font-size:12px; color:var(--navy); }
+.estimate-note {
+  margin:0 22px 18px; padding:12px 14px;
+  background:var(--blue-light); border:1px solid var(--blue-border);
+  font-size:12px; color:var(--blue); line-height:1.7;
+}
+
+/* PROCESS */
+.process { background:var(--white); }
+.process-steps { display:flex; flex-direction:column; margin-top:28px; }
+.step { display:grid; grid-template-columns:42px 1fr; gap:12px; padding-bottom:22px; }
+.step:last-child { padding-bottom:0; }
+.step-left { display:flex; flex-direction:column; align-items:center; }
+.step-num {
+  width:32px; height:32px; background:var(--navy); display:flex;
+  align-items:center; justify-content:center; border-radius:50%;
+  font-family:'DM Mono',monospace; font-size:12px; color:#FFFFFF; flex-shrink:0;
+}
+.step-line { width:1px; flex:1; background:var(--gray-light); margin-top:6px; }
+.step:last-child .step-line { display:none; }
+.step-content { padding-top:4px; }
+.step-content h3 { font-size:14px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+.step-content p { font-size:13px; color:var(--gray); line-height:1.7; }
+.step-duration {
+  display:inline-block; font-family:'DM Mono',monospace; font-size:10px;
+  color:var(--blue); background:var(--blue-light); padding:2px 8px; margin-top:5px;
+}
+
+/* PORTFOLIO */
+.portfolio { background:var(--navy); padding:72px 28px; }
+.portfolio .sec-title { color:#FFFFFF; }
+.portfolio-links { display:flex; flex-direction:column; gap:1px; margin-top:24px; background:rgba(255,255,255,0.08); }
+.portfolio-link {
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(255,255,255,0.04); padding:16px 20px; text-decoration:none; transition:background 0.2s;
+}
+.portfolio-link:hover { background:rgba(255,255,255,0.08); }
+.portfolio-link h4 { font-size:13px; font-weight:700; color:#FFFFFF; margin-bottom:3px; }
+.portfolio-link p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.3); }
+.p-arrow { color:var(--cyan); font-size:16px; }
+
+/* CTA */
+.cta { background:var(--bg); padding:72px 28px; text-align:center; }
+.cta-box {
+  background:var(--white); border:1px solid var(--gray-light);
+  padding:36px 24px; margin-top:28px; position:relative; overflow:hidden;
+}
+.cta-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--blue), var(--cyan));
+}
+.cta-name {
+  font-family:'Syne',sans-serif; font-size:22px; font-weight:800;
+  color:var(--navy); margin-bottom:4px;
+}
+.cta-role { font-family:'DM Mono',monospace; font-size:11px; color:var(--gray); margin-bottom:20px; }
+.cta-divider { height:1px; background:var(--gray-light); margin:18px 0; }
+.cta-message { font-size:13px; color:var(--gray); line-height:1.9; }
+
+footer { background:var(--navy); border-top:1px solid rgba(255,255,255,0.06); padding:18px 28px; text-align:center; }
+footer p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.2); }
+
+/* PC */
+@media (min-width:768px) {
+  .hero { padding:100px 64px; }
+  .section,.vision,.portfolio,.cta { padding:96px 64px; }
+  .insight-cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .insight-cards .insight-card:first-child { grid-column:1/-1; }
+  .vision-pillars { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .process-steps { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .step { padding-bottom:0; }
+  .portfolio-links { display:grid; grid-template-columns:1fr 1fr; gap:1px; }
+  .cta-box { max-width:520px; margin:28px auto 0; padding:48px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-badge">SKRFC 様　制作提案書</div>
+  <div class="hero-client-tag">RIVERFIELD Inc. / Corporate Site Renewal</div>
+  <h1>技術の先進性を、<br>サイトで<span class="accent">証明する</span>。</h1>
+  <div class="hero-tagline">Touch Worlds Beyond Your Reach</div>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">現サイトが持つ技術実績・製品力・ブランドのポテンシャルを、デザイン刷新によってさらに強く世界へ発信する——そのリニューアルをKairosがご提案します。</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">日英</span><span class="stat-label">バイリンガル<br>対応</span></div>
+    <div class="stat"><span class="stat-val">50万〜</span><span class="stat-label">概算見積もり</span></div>
+    <div class="stat"><span class="stat-val">3M</span><span class="stat-label">納期目安<br>（着工後）</span></div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section class="section insight">
+  <div class="sec-label">Our Insight</div>
+  <h2 class="sec-title">現サイトを拝見して<br>感じたこと</h2>
+  <span class="sec-sub">Observations from the current site</span>
+  <p class="sec-body">riverfieldinc.comを拝見しました。製品情報・技術力・実績は十分に伝わる一方で、「30億円調達・社員70名・国立大学発スタートアップ」という企業規模とブランド力がデザインに追いついていない印象を受けました。</p>
+  <div class="insight-cards">
+    <div class="insight-card">
+      <h3>🚀 企業の先進性がデザインに追いついていない</h3>
+      <p>空気圧制御×手術支援ロボットという世界最先端の技術を持ちながら、現サイトのデザイントーンがその先進性を十分に表現しきれていません。リニューアルで「世界と戦える企業」の見た目に刷新できます。</p>
+    </div>
+    <div class="insight-card cyan">
+      <h3>🌐 グローバル採用・投資家への訴求が強化できる</h3>
+      <p>英語ページの存在は重要ですが、グローバル人材採用・海外投資家・医療機関へのアプローチを強化するには、英語ページのUX設計と情報設計を日本語と同等レベルにそろえる必要があります。</p>
+    </div>
+    <div class="insight-card">
+      <h3>📢 製品の「価値」が伝わる前に離脱するリスク</h3>
+      <p>Saroa・OQrimo・IvyA1といった製品の革新性を、訪問者が短時間で理解できる情報設計が重要です。視覚的な訴求力と導線設計の改善で、問い合わせ・採用・投資につながる動線を強化できます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision">
+  <div class="sec-label">Renewal Vision</div>
+  <h2 class="sec-title">リニューアルで<br>実現する4つの柱</h2>
+  <span class="sec-sub" style="color:rgba(255,255,255,0.2)">Four pillars of renewal</span>
+  <p class="sec-body">「視点・技技・熱意」で選ぶとご明示いただいていましたので、Kairosがこのリニューアルにどう向き合うかをお伝えします。</p>
+  <div class="vision-pillars">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <div>
+        <h3>先進性・信頼性・グローバル感の同時表現</h3>
+        <p>医療×テクノロジーのブランドとして、クリーン×ダーク×精密感のあるデザインシステムを構築。国内外どちらの訪問者にも「世界水準の企業」と即座に伝わるビジュアルを設計します。</p>
+        <span class="pillar-tag">DESIGN</span>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <div>
+        <h3>製品価値が3秒で伝わる情報設計</h3>
+        <p>各製品ページのFVで「この製品が何を解決するか」を即座に伝えるコピー＆ビジュアル設計。既存の動画素材を最大限活かしたリッチな表現で、技術の革新性を体感させます。</p>
+        <span class="pillar-tag">UX</span>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <div>
+        <h3>日英同等水準のバイリンガル設計</h3>
+        <p>日本語ページと英語ページを同等のUX品質で設計。グローバル人材採用・海外医療機関・投資家へのアプローチを強化する英語ページの情報設計を行います。</p>
+        <span class="pillar-tag">BILINGUAL</span>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">04</div>
+      <div>
+        <h3>継続運用しやすいWordPress設計</h3>
+        <p>ニュース・製品情報・採用情報を社内で更新できるWordPress構築。コンポーネント設計により、新製品ページの追加も容易な拡張性を確保します。</p>
+        <span class="pillar-tag">CMS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGES -->
+<section class="section pages">
+  <div class="sec-label">Page Structure</div>
+  <h2 class="sec-title">ページ構成案</h2>
+  <span class="sec-sub">Proposed site structure / JA + EN</span>
+  <p class="sec-body">現行サイトの構成・情報量をベースに、日英両対応でリニューアルする構成案です。</p>
+  <div class="pages-list">
+    <div class="page-item"><div class="page-num">01</div><div><h4>トップページ</h4><p>企業ビジョン・製品概要・最新ニュース・採用への導線を一本化</p></div><span class="page-tag both">JA / EN</span></div>
+    <div class="page-item"><div class="page-num">02</div><div><h4>製品紹介</h4><p>Saroa / OQrimo / IvyA1 / EMARO 各製品ページ。動画素材を活かしたリッチ表現</p></div><span class="page-tag both">JA / EN</span></div>
+    <div class="page-item"><div class="page-num">03</div><div><h4>技術紹介</h4><p>空気圧制御技術の優位性を視覚的に訴求。競合との差別化を明確に</p></div><span class="page-tag both">JA / EN</span></div>
+    <div class="page-item"><div class="page-num">04</div><div><h4>会社情報</h4><p>企業理念・沿革・役員・資金調達実績。投資家・パートナー向けに最適化</p></div><span class="page-tag both">JA / EN</span></div>
+    <div class="page-item"><div class="page-num">05</div><div><h4>ニュース・プレスリリース</h4><p>WordPress投稿機能で社内更新可能。メディア掲載実績の蓄積に</p></div><span class="page-tag both">JA / EN</span></div>
+    <div class="page-item"><div class="page-num">06</div><div><h4>採用情報</h4><p>グローバル人材採用を意識した英語対応。企業カルチャーを訴求</p></div><span class="page-tag both">JA / EN</span></div>
+    <div class="page-item"><div class="page-num">07</div><div><h4>お問い合わせ</h4><p>製品・採用・取材・投資家向けに問い合わせ種別を分類したフォーム設計</p></div><span class="page-tag both">JA / EN</span></div>
+  </div>
+</section>
+
+<!-- BILINGUAL -->
+<section class="section bilingual">
+  <div class="sec-label">Bilingual Design</div>
+  <h2 class="sec-title">日英バイリンガル<br>設計の考え方</h2>
+  <span class="sec-sub">Japanese + English, equal UX quality</span>
+  <p class="sec-body">英語テキストは御社でご用意いただけるとのことで、翻訳作業は不要です。Kairosは日英両ページのUX設計・情報設計・デザイン実装を担当します。</p>
+  <div class="bilingual-box">
+    <div class="bilingual-cols">
+      <div class="bilingual-col">
+        <span class="bilingual-lang ja">JAPANESE PAGE</span>
+        <h4>国内医療機関・採用・メディア向け</h4>
+        <ul>
+          <li>日本語の自然な読み心地を優先</li>
+          <li>国内プレスリリース・実績を前面に</li>
+          <li>日本の医療機関・研究機関へのアピール</li>
+          <li>採用情報の充実</li>
+        </ul>
+      </div>
+      <div class="bilingual-col">
+        <span class="bilingual-lang en">ENGLISH PAGE</span>
+        <h4>海外医療機関・投資家・グローバル採用向け</h4>
+        <ul>
+          <li>英語圏のUX慣習に沿った設計</li>
+          <li>グローバル投資家への信頼訴求</li>
+          <li>海外展示会・学会への実績アピール</li>
+          <li>国際採用ページの強化</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="section estimate">
+  <div class="sec-label">Estimate</div>
+  <h2 class="sec-title">概算見積もり</h2>
+  <span class="sec-sub">Budget proposal</span>
+  <p class="sec-body">ご提示の予算50〜100万円の範囲で、ページ数・機能・アニメーション量に応じて調整します。ヒアリング後に詳細見積もりをご提示します。</p>
+  <div class="estimate-box">
+    <div class="estimate-header">
+      <h3>コーポレートサイト リニューアルプラン</h3>
+      <div class="estimate-price">50〜60万<small>税込・相談可</small></div>
+    </div>
+    <div class="estimate-rows">
+      <div class="estimate-row"><span class="estimate-row-label">デザイン制作（日英・PC・SP）</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">WordPress構築・実装</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">レスポンシブ対応（スマホ・タブレット）</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">日英バイリンガルページ実装</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">既存動画素材の活用・組み込み</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">弊社指定サーバーへの設置・納品</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">公開後の定期メンテナンス対応</span><span class="estimate-row-val">別途相談</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">納期目安（着工後）</span><span class="estimate-row-val">2〜3ヶ月</span></div>
+    </div>
+    <div class="estimate-note">※ページ数・アニメーション量・機能追加によって調整します。より高品質な表現（インタラクション・3Dアニメーション等）をご希望の場合は別途ご相談ください。</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process">
+  <div class="sec-label">Process</div>
+  <h2 class="sec-title">進め方の流れ</h2>
+  <span class="sec-sub">From kickoff to launch</span>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>キックオフ・要件確定</h3>
+        <p>ページ構成・デザイン方向性・技術要件・スケジュールをオンラインで確認。「視点・技技・熱意」に応える提案内容をすり合わせます。</p>
+        <span class="step-duration">〜1週間</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>デザイン制作・確認</h3>
+        <p>先進性・信頼感・グローバル感を体現したデザイン案を提示。日英両ページの設計を同時に進めます。</p>
+        <span class="step-duration">〜3〜4週間</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>WordPress構築・実装</h3>
+        <p>デザイン承認後、コーディング・CMS構築・動画素材組み込み・レスポンシブ対応を進めます。</p>
+        <span class="step-duration">〜4〜6週間</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <h3>テスト・修正・公開</h3>
+        <p>日英両ページの動作確認・表示テスト・修正対応後、弊社指定サーバーへ設置・公開。操作説明も実施します。</p>
+        <span class="step-duration">〜1〜2週間</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio">
+  <div class="sec-label">Portfolio</div>
+  <h2 class="sec-title">実績・ポートフォリオ</h2>
+  <div class="portfolio-links">
+    <a href="https://writeful.academy/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>Webサイト・HP実装実績</h4><p>writeful.academy</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>LP・コーポレートサイト実績</h4><p>kairos-portfolio</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+    <a href="https://shibue-shoten.github.io/shibue320/index.html" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>コーポレートサイト実績</h4><p>shibue-shoten</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="sec-label" style="text-align:center">Next Step</div>
+  <h2 class="sec-title" style="text-align:center">まず、お話しさせてください。</h2>
+  <span class="sec-sub" style="text-align:center;display:block;color:var(--stone)">Let's talk about your vision</span>
+  <p class="sec-body" style="text-align:center;max-width:480px;margin:0 auto">御社の技術力・ブランド力をウェブで最大限表現するために、ぜひ一度詳しくお話しさせていただければと思います。</p>
+  <div class="cta-box">
+    <div class="cta-name">渋谷 俊久</div>
+    <div class="cta-role">Web Director / Team Kairos</div>
+    <div class="cta-divider"></div>
+    <p class="cta-message">「視点・技技・熱意」で選ぶとご明示いただいていましたので、現サイトを拝見したうえでKairosとしての視点をこの提案書に込めました。御社の価値がより強く世界に伝わるサイトを、ぜひご一緒に作らせていただけますと幸いです。</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Kairos Web Production Team — Proposal for SKRFC様 / RIVERFIELD Inc.</p>
+</footer>
+
+</body>
+</html>
